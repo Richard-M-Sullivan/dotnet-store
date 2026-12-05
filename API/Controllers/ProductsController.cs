@@ -1,6 +1,9 @@
+using System.Security.Cryptography.Xml;
 using Core.Entities;
 using Core.Interfaces;
+using Core.Specifications;
 using Microsoft.AspNetCore.Mvc;
+
 
 namespace API.Controllers;
 
@@ -11,7 +14,8 @@ public class ProductsController(IGenericRepository<Product> repo): ControllerBas
     [HttpGet()]
     public async Task<ActionResult<IReadOnlyList<Product>>> GetProducts(string? brand, string? type, string? sort)
     {
-        return Ok(await repo.GetAllAsync());
+        var spec = new ProductSpecification(brand, type, sort);
+        return Ok(await repo.ListAsync(spec));
     }
 
     [HttpGet("{id:int}")]
@@ -27,15 +31,16 @@ public class ProductsController(IGenericRepository<Product> repo): ControllerBas
     [HttpGet("brands")]
     public async Task<ActionResult<IReadOnlyList<string>>> GetBrands()
     {
-        // TODO
-        return Ok();
+        var brandSpec = new BrandListSpecification();
+
+        return Ok(await repo.ListAsync(brandSpec));
     }
 
     [HttpGet("types")]
     public async Task<ActionResult<IReadOnlyList<string>>> GetTypes()
     {
-        // TODO
-        return Ok();
+        var typeSpec = new TypeListSpecification();
+        return Ok(await repo.ListAsync(typeSpec));
     }
 
     [HttpPost]

@@ -1,3 +1,4 @@
+using System.Linq.Expressions;
 using Core.Entities;
 using Core.Interfaces;
 using Microsoft.EntityFrameworkCore;
@@ -49,13 +50,13 @@ public class ProductRepository(StoreContext context) : IProductRepository
 
         return await query.ToListAsync();
     }
-    public async Task<IReadOnlyList<string>> GetBrandsAsync()
-    {
-        return await context.Products.Select(x => x.Brand).Distinct().ToListAsync();
-    }
     public async Task<IReadOnlyList<string>> GetTypesAsync()
     {
         return await context.Products.Select(x => x.Type).Distinct().ToListAsync();
+    }
+    public async Task<IReadOnlyList<string>> GetBrandsAsync()
+    {
+        return await context.Products.Select(x => x.Brand).Distinct().ToListAsync();
     }
 
     public bool ProductExists(int id)
