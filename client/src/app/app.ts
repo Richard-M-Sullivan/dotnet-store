@@ -1,11 +1,15 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
+
+import { Header } from './layout/header/header';
+import { Shop } from '../features/shop/shop';
 
 @Component({
-  imports: [],
+  imports: [Header, Shop],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
+
 export class App {
-  protected readonly title = signal('Skinet');
+
 }
